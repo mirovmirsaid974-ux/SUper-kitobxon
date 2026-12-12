@@ -210,9 +210,7 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 </div></section>
 
 <style>
-.chat-fab{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:40;width:60px;height:60px;border-radius:999px;border:0;background:var(--acc);color:#05281c;font-size:26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,217,92,.4);display:grid;place-items:center;transition:transform .2s}
-.chat-fab:hover{transform:scale(1.06)}.chat-fab:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
-.chat{position:fixed;right:max(2vw,16px);bottom:calc(max(2vw,16px) + 72px);z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.chat{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 .chat.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 .chat-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--deep);color:#fff}
 .chat-h .av{width:40px;height:40px;border-radius:12px;background:#fff;color:#004b3c;display:grid;place-items:center;font:800 16px Sora,sans-serif;flex:none}
@@ -235,9 +233,8 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 .chat-f button{width:44px;height:44px;flex:none;border-radius:999px;border:0;background:var(--deep);color:#fff;font-size:18px;cursor:pointer}
 .chat-f button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
-@media(max-width:480px){.chat{right:8px;left:8px;width:auto;bottom:84px;height:calc(100vh - 110px)}}
+@media(max-width:480px){.chat{right:8px;left:8px;width:auto;bottom:8px;height:calc(100vh - 96px)}}
 </style>
-<button class="chat-fab" id="chatFab" type="button" aria-label="Suhbatni ochish" aria-controls="chat" aria-expanded="false">💬</button>
 <section class="chat" id="chat" role="dialog" aria-label="Rivoj LC bilan suhbat" aria-hidden="true">
   <div class="chat-h"><span class="av">R</span><span><b>Rivoj LC administratori</b><small>Onlayn — tez javob beramiz</small></span><button class="chat-x" id="chatX" type="button" aria-label="Suhbatni yopish">×</button></div>
   <div class="chat-b" id="chatB" aria-live="polite"></div>
@@ -315,7 +312,8 @@ const COURSES={
 };
 const PHONE='+998 97 623 88 88';
 let cur=null;
-const chat=document.getElementById('chat'),fab=document.getElementById('chatFab'),cb=document.getElementById('chatB'),chips=document.getElementById('chips'),cf=document.getElementById('chatF'),ci=document.getElementById('chatI');
+let opener=null;
+const chat=document.getElementById('chat'),cb=document.getElementById('chatB'),chips=document.getElementById('chips'),cf=document.getElementById('chatF'),ci=document.getElementById('chatI');
 const scrollDown=()=>{cb.scrollTop=cb.scrollHeight};
 const addMsg=(html,who)=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;cb.appendChild(d);scrollDown();return d};
 const bot=(html,next)=>{const t=addMsg('<span class="typing"><i></i><i></i><i></i></span>','bot');setTimeout(()=>{t.innerHTML=html;scrollDown();if(next)setChips(next)},550)};
@@ -347,15 +345,15 @@ function startCourse(id,greet){
   bot(`Assalomu alaykum! 👋 <b>${cur.name}</b> kursi haqida savollaringizga javob beraman.\n${cur.about}\n\nNimani bilmoqchisiz?`,courseChips());
 }
 function openChat(id){
-  chat.classList.add('open');chat.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');fab.textContent='×';fab.setAttribute('aria-label','Suhbatni yopish');
+  opener=document.activeElement;chat.classList.add('open');chat.setAttribute('aria-hidden','false');
   if(id)startCourse(id,true);
   else if(!cb.children.length)bot("Assalomu alaykum! 👋 Rivoj o'quv markaziga xush kelibsiz. Qaysi kurs bo'yicha suhbatlashamiz?",Object.entries(COURSES).map(([k,c])=>[c.name,()=>startCourse(k,false)]));
   setTimeout(()=>ci.focus({preventScroll:true}),250);
 }
-function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');fab.textContent='💬';fab.setAttribute('aria-label','Suhbatni ochish')}
-fab.addEventListener('click',()=>chat.classList.contains('open')?closeChat():openChat());
-document.getElementById('chatX').addEventListener('click',()=>{closeChat();fab.focus()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open')){closeChat();fab.focus()}});
+function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true')}
+const back=()=>{if(opener&&opener.focus)opener.focus()};
+document.getElementById('chatX').addEventListener('click',()=>{closeChat();back()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open')){closeChat();back()}});
 /* Erkin matnli savollarga javob */
 cf.addEventListener('submit',e=>{
   e.preventDefault();const q=ci.value.trim();if(!q)return;ci.value='';addMsg(esc(q),'me');
