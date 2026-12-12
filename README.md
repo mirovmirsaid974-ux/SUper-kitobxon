@@ -1,1 +1,1 @@
-# Seper kitobxon
+# Super kitobxon
