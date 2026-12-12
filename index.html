@@ -114,23 +114,25 @@ h2{font-size:clamp(28px,4vw,42px)}a{color:inherit}html{scroll-padding-top:80px;s
 .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;padding:14px 16px;border-radius:14px;background:var(--soft)}
 .price b{font:800 24px Sora,sans-serif;color:var(--ink);white-space:nowrap}.price span{color:var(--mute);font-size:14px;white-space:nowrap}
 .price.tbd b{font-size:17px;color:var(--mute)}.course .meta{margin-top:0}
+.course{transition:transform .2s,box-shadow .2s,border-color .2s}
+.course:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--deep) 14%,transparent)}
+.cact{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cact .btn{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 16px;font-size:14px}
+.cact .btn.p{background:var(--acc);border-color:var(--acc);color:#05281c}
+.cact .btn.g:hover{border-color:var(--deep)}
 </style>
 <section class="band" id="kurslar"><div class="wrap">
   <h2>Kurslar</h2>
   <p class="lead">Har bir kursda avval daraja aniqlanadi, keyin mos guruhga yoziladi. Narxlar so'mda, bir oy uchun.</p>
   <div class="grid">
     <article class="course" id="arab"><div class="ic">ع</div><h3>Arab tili</h3>
-      <ul><li>2 oylik boshlang'ich kurs: harflar, o'qish, yozish</li><li>Grammatika va so'zlashuv</li><li>Ayollar uchun kechki guruh</li></ul>
-      <div class="meta"><span class="pill new">Kunduzgi va kechki</span><span class="pill">Oflayn</span></div></article>
+      <ul><li>2 oylik boshlang'ich kurs: harflar, o'qish, yozish</li><li>Grammatika va so'zlashuv</li><li>Ayollar uchun kechki guruh</li></ul></article>
     <article class="course" id="ingliz"><div class="ic">En</div><h3>Ingliz tili</h3>
-      <ul><li>Boshlang'ichdan yuqori darajagacha</li><li>IELTS: to'rt ko'nikma, haftalik mock imtihon</li><li>CEFR: rasmiy formatdagi testlar</li></ul>
-      <div class="meta"><span class="pill">Kichik guruhlar</span><span class="pill">Speaking club</span></div></article>
+      <ul><li>Boshlang'ichdan yuqori darajagacha</li><li>IELTS: to'rt ko'nikma, haftalik mock imtihon</li><li>CEFR: rasmiy formatdagi testlar</li></ul></article>
     <article class="course" id="rus"><div class="ic">Р</div><h3>Rus tili onlayn</h3>
-      <ul><li>Butun O'zbekiston bo'yicha onlayn darslar</li><li>So'zlashuv, grammatika, uy vazifasi tekshiruvi</li><li>Uydan turib, qulay vaqtda</li></ul>
-      <div class="meta"><span class="pill new">20-dekabrdan</span><span class="pill">Onlayn</span></div></article>
+      <ul><li>Butun O'zbekiston bo'yicha onlayn darslar</li><li>So'zlashuv, grammatika, uy vazifasi tekshiruvi</li><li>Uydan turib, qulay vaqtda</li></ul></article>
     <article class="course" id="koreys"><div class="ic">한</div><h3>Koreys tili</h3>
-      <ul><li>Noldan boshlab: hangul, o'qish, yozish</li><li>So'zlashuv va grammatika</li><li>TOPIK imtihoniga tayyorgarlik</li></ul>
-      <div class="meta"><span class="pill new">Yangi guruhlar</span><span class="pill">Boshlanish: 1-yanvargacha</span></div></article>
+      <ul><li>Noldan boshlab: hangul, o'qish, yozish</li><li>So'zlashuv va grammatika</li><li>TOPIK imtihoniga tayyorgarlik</li></ul></article>
   </div>
   <p class="note">Aniq boshlanish sanalari va dars vaqtlarini administrator tasdiqlaydi. "Narx aniqlanmoqda" yozilgan kurslar narxi tez orada qo'shiladi.</p>
 </div></section>
@@ -201,6 +203,42 @@ textarea{min-height:96px;resize:vertical}
 </div></section>
 
 <style>
+.chat-fab{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:40;width:60px;height:60px;border-radius:999px;border:0;background:var(--acc);color:#05281c;font-size:26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,217,92,.4);display:grid;place-items:center;transition:transform .2s}
+.chat-fab:hover{transform:scale(1.06)}.chat-fab:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.chat{position:fixed;right:max(2vw,16px);bottom:calc(max(2vw,16px) + 72px);z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.chat.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.chat-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--deep);color:#fff}
+.chat-h .av{width:40px;height:40px;border-radius:12px;background:#fff;color:#004b3c;display:grid;place-items:center;font:800 16px Sora,sans-serif;flex:none}
+.chat-h b{display:block;font:700 15px Sora,sans-serif}.chat-h small{color:#b9dccb;font-size:12px}
+.chat-h small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px}
+.chat-x{margin-left:auto;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.chat-x:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chat-b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-line;animation:pop .2s ease-out}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--deep);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg a{font-weight:700;color:inherit}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
+.chips button{font:700 13px Manrope,sans-serif;padding:7px 12px;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--acc)}.chips button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chat-f{display:flex;gap:8px;padding:12px;border:0;border-radius:0;border-top:1px solid var(--line);background:var(--card)}
+.chat-f input{flex:1;min-height:44px;padding:10px 14px;border-radius:999px}
+.chat-f button{width:44px;height:44px;flex:none;border-radius:999px;border:0;background:var(--deep);color:#fff;font-size:18px;cursor:pointer}
+.chat-f button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media(max-width:480px){.chat{right:8px;left:8px;width:auto;bottom:84px;height:calc(100vh - 110px)}}
+</style>
+<button class="chat-fab" id="chatFab" type="button" aria-label="Suhbatni ochish" aria-controls="chat" aria-expanded="false">💬</button>
+<section class="chat" id="chat" role="dialog" aria-label="Rivoj LC bilan suhbat" aria-hidden="true">
+  <div class="chat-h"><span class="av">R</span><span><b>Rivoj LC administratori</b><small>Onlayn — tez javob beramiz</small></span><button class="chat-x" id="chatX" type="button" aria-label="Suhbatni yopish">×</button></div>
+  <div class="chat-b" id="chatB" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chat-f" id="chatF" autocomplete="off"><input id="chatI" placeholder="Savolingizni yozing…" aria-label="Xabar"><button type="submit" aria-label="Yuborish">➤</button></form>
+</section>
+
+<style>
 footer{background:var(--deep);color:#c5e6d4;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}footer a{color:#fff}
 </style>
@@ -250,6 +288,88 @@ f.addEventListener('submit',e=>{
   ok.textContent=`Rahmat, ${nm}! Ma'lumotlaringiz: ${f.cr.value}, ${f.tm.value.toLowerCase()} vaqt, ${ph}. Bu sinov versiyasi — ariza hozircha markazga yuborilmaydi. Tezroq javob olish uchun +998 97 623 88 88 raqamiga qo'ng'iroq qiling.`;
   ok.classList.add('show');
 });
+
+/* ===== Suhbat (chat) ===== */
+const COURSES={
+  arab:{name:"Arab tili",sel:"Arab tili",about:"2 oylik boshlang'ich kurs: arab harflari, o'qish va yozish. Keyingi bosqichda grammatika va so'zlashuv.",time:"Kunduzgi va kechki guruhlar ochilmoqda. Ayollar uchun alohida kechki guruh bor.",start:"Guruhlar hozir yig'ilmoqda — aniq sanani administrator aytadi.",format:"Oflayn, markazda: Namozgoh ko'chasi, Samarqand."},
+  ingliz:{name:"Ingliz tili",sel:"Ingliz tili",about:"Boshlang'ichdan yuqori darajagacha. IELTS (to'rt ko'nikma, haftalik mock imtihon) va CEFR tayyorgarlik.",time:"Kichik guruhlar, kunduzgi va kechki vaqtlar. Speaking club ham bor.",start:"Daraja testidan so'ng mos guruhga yozilasiz.",format:"Oflayn, markazda: Namozgoh ko'chasi, Samarqand."},
+  rus:{name:"Rus tili onlayn",sel:"Rus tili onlayn",about:"So'zlashuv, grammatika va uy vazifasi tekshiruvi. Butun O'zbekiston bo'yicha.",time:"Darslar jonli, internet orqali — qulay vaqtda.",start:"20-dekabrdan boshlanadi.",format:"Onlayn — uydan turib qatnashasiz."},
+  koreys:{name:"Koreys tili",sel:"Koreys tili",about:"Noldan boshlab: hangul, o'qish, yozish, so'zlashuv va grammatika. TOPIK imtihoniga tayyorgarlik.",time:"Yangi guruhlar ochilmoqda, kunduzgi va kechki vaqtlar.",start:"Guruhlar 1-yanvargacha boshlanadi.",format:"Oflayn, markazda: Namozgoh ko'chasi, Samarqand."}
+};
+const PHONE='+998 97 623 88 88';
+let cur=null;
+const chat=document.getElementById('chat'),fab=document.getElementById('chatFab'),cb=document.getElementById('chatB'),chips=document.getElementById('chips'),cf=document.getElementById('chatF'),ci=document.getElementById('chatI');
+const scrollDown=()=>{cb.scrollTop=cb.scrollHeight};
+const addMsg=(html,who)=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;cb.appendChild(d);scrollDown();return d};
+const bot=(html,next)=>{const t=addMsg('<span class="typing"><i></i><i></i><i></i></span>','bot');setTimeout(()=>{t.innerHTML=html;scrollDown();if(next)setChips(next)},550)};
+const priceTxt=id=>{const v=PRICES[id];return v?`${fmt(v)} so'm / oy`:"Narx hozir aniqlanmoqda — administrator aytadi"};
+function setChips(list){
+  chips.innerHTML='';
+  list.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{addMsg(esc(label),'me');fn()});chips.appendChild(b)});
+}
+const courseChips=()=>[
+  ["💰 Narxi",()=>bot(`<b>${cur.name}</b> narxi: ${priceTxt(cur.id)}.`,courseChips())],
+  ["📅 Qachon boshlanadi?",()=>bot(`${cur.start}\n${cur.time}`,courseChips())],
+  ["📚 Nima o'rgatiladi?",()=>bot(cur.about,courseChips())],
+  ["📍 Qayerda?",()=>bot(`${cur.format}\n<a href="https://maps.app.goo.gl/YdyWyG5xTaqEFikb6" target="_blank" rel="noopener">Xaritada ko'rish →</a>`,courseChips())],
+  ["✍️ Yozilish",signUp],
+  ["🔄 Boshqa kurs",pickCourse]
+];
+function signUp(){
+  bot(`Ajoyib! <b>${cur?cur.name:'Kurs'}</b> uchun ro'yxatdan o'tish formasini to'ldirib beraman.\nYoki hoziroq qo'ng'iroq qiling: <a href="tel:+998976238888">${PHONE}</a>\nInstagram: <a href="https://ig.me/m/rivoj_lc" target="_blank" rel="noopener">@rivoj_lc ga yozish</a>`,[
+    ["📝 Formaga o'tish",()=>{if(cur)document.getElementById('cr').value=cur.sel;closeChat();document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('nm').focus({preventScroll:true}),600)}],
+    ["📞 Qo'ng'iroq",()=>{location.href='tel:+998976238888'}],
+    ["🔄 Boshqa kurs",pickCourse]]);
+}
+function pickCourse(){
+  bot("Qaysi kurs sizni qiziqtiradi?",Object.entries(COURSES).map(([id,c])=>[c.name,()=>startCourse(id,false)]).concat([["🎯 Bepul daraja testi",()=>{cur={id:null,name:'Bepul daraja testi',sel:'Bepul daraja testi'};bot("Bepul daraja testi natijasiga qarab mos guruh tanlanadi. Test uchun yoziling!",[["✍️ Yozilish",signUp],["🔄 Kurslar",pickCourse]])}]]));
+}
+function startCourse(id,greet){
+  cur=Object.assign({id},COURSES[id]);
+  if(greet)addMsg(`Salom! <b>${esc(cur.name)}</b> kursi haqida bilmoqchiman.`,'me');
+  bot(`Assalomu alaykum! 👋 <b>${cur.name}</b> kursi haqida savollaringizga javob beraman.\n${cur.about}\n\nNimani bilmoqchisiz?`,courseChips());
+}
+function openChat(id){
+  chat.classList.add('open');chat.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');fab.textContent='×';fab.setAttribute('aria-label','Suhbatni yopish');
+  if(id)startCourse(id,true);
+  else if(!cb.children.length)bot("Assalomu alaykum! 👋 Rivoj o'quv markaziga xush kelibsiz. Qaysi kurs bo'yicha suhbatlashamiz?",Object.entries(COURSES).map(([k,c])=>[c.name,()=>startCourse(k,false)]));
+  setTimeout(()=>ci.focus({preventScroll:true}),250);
+}
+function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');fab.textContent='💬';fab.setAttribute('aria-label','Suhbatni ochish')}
+fab.addEventListener('click',()=>chat.classList.contains('open')?closeChat():openChat());
+document.getElementById('chatX').addEventListener('click',()=>{closeChat();fab.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open')){closeChat();fab.focus()}});
+/* Erkin matnli savollarga javob */
+cf.addEventListener('submit',e=>{
+  e.preventDefault();const q=ci.value.trim();if(!q)return;ci.value='';addMsg(esc(q),'me');
+  const t=q.toLowerCase();
+  const found=Object.keys(COURSES).find(k=>t.includes(k)||(k==='ingliz'&&/english|ielts|cefr/.test(t))||(k==='koreys'&&/korea|topik/.test(t))||(k==='rus'&&/rus|russ/.test(t)));
+  if(found&&(!cur||cur.id!==found)){startCourse(found,false);return}
+  const c=cur&&cur.id?cur:null;
+  if(/narx|pul|qancha|so'm|som|to'lov|tolov/.test(t))bot(c?`<b>${c.name}</b> narxi: ${priceTxt(c.id)}.`:`Narxlar kursga qarab farq qiladi. Aniq narx uchun: <a href="tel:+998976238888">${PHONE}</a>`,c?courseChips():null);
+  else if(/qachon|boshlan|sana|vaqt|soat|kech|kunduz/.test(t))bot(c?`${c.start}\n${c.time}`:"Koreys tili — 1-yanvargacha, rus tili onlayn — 20-dekabrdan. Arab va ingliz tili guruhlari ochilmoqda.",c?courseChips():null);
+  else if(/manzil|qayer|joy|xarita|lokatsiya/.test(t))bot(`Namozgoh ko'chasi, Samarqand.\n<a href="https://maps.app.goo.gl/YdyWyG5xTaqEFikb6" target="_blank" rel="noopener">Xaritada ko'rish →</a>`,c?courseChips():null);
+  else if(/yozil|ro'yxat|royxat|qatnash|bron/.test(t))signUp();
+  else if(/test|daraja/.test(t))bot("Bepul daraja testini topshiring — natijaga qarab mos guruh tanlanadi.",[["✍️ Testga yozilish",()=>{cur={id:null,name:'Bepul daraja testi',sel:'Bepul daraja testi'};signUp()}]]);
+  else if(/salom|assalom|hello|hi\b/.test(t))bot("Va alaykum assalom! 😊 Qaysi kurs haqida bilmoqchisiz?",Object.entries(COURSES).map(([k,v])=>[v.name,()=>startCourse(k,false)]));
+  else bot(`Savolingiz uchun rahmat! Administrator aniq javob beradi: <a href="tel:+998976238888">${PHONE}</a> yoki <a href="https://ig.me/m/rivoj_lc" target="_blank" rel="noopener">Instagram</a>.`,c?courseChips():null);
+});
+/* Kurs kartalariga tugmalar */
+for(const id of Object.keys(COURSES)){
+  const card=document.getElementById(id);if(!card)continue;
+  const box=document.createElement('div');box.className='cact';
+  const chatBtn=document.createElement('button');chatBtn.type='button';chatBtn.className='btn p';chatBtn.textContent='💬 Suhbatga o\'tish';
+  chatBtn.setAttribute('aria-label',COURSES[id].name+" kursi bo'yicha suhbatga o'tish");
+  chatBtn.addEventListener('click',()=>openChat(id));
+  const reg=document.createElement('a');reg.className='btn g';reg.href='#kontakt';reg.textContent="Yozilish →";
+  reg.addEventListener('click',()=>{document.getElementById('cr').value=COURSES[id].sel});
+  box.append(chatBtn,reg);card.appendChild(box);
+}
+/* Bo'limlar ko'rinishda paydo bo'lishi */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},900)}}),{threshold:.12});
+  document.querySelectorAll('.course,.gal figure,#savollar details,.contact form,.info>div').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+}
 }
 </script>
 </body>
