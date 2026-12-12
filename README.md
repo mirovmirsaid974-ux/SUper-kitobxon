@@ -6,7 +6,7 @@ Bosh sahifa · 4 ta kurs sahifasi (har til alohida) · ustozlar · manzil va xar
 
 Ro'yxatdan o'tish formasi arizani `netlify/functions/ariza.js` funksiyasiga yuboradi, u esa Supabase'dagi `arizalar` jadvaliga yozadi.
 
-1. Supabase → **SQL Editor**: `supabase/arizalar.sql` ni bir marta ishga tushiring.
+1. Supabase → **SQL Editor**: `supabase/arizalar.sql` ni bir marta ishga tushiring (jadval va `service_role` uchun yozish ruxsati).
 2. Netlify → **Keys and secrets**:
    - `SUPABASE_URL` — loyihaning Project URL manzili (`https://xxxx.supabase.co`);
    - `SUPABASE_SECRET_KEY` — **Secret key** (`sb_secret_...`), URL emas va publishable kalit emas.

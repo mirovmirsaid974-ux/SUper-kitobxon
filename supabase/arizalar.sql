@@ -12,3 +12,7 @@ create table if not exists public.arizalar (
 
 -- RLS yoqilgan va siyosat yo'q: jadvalga faqat server (secret) kaliti bilan yozish va o'qish mumkin.
 alter table public.arizalar enable row level security;
+
+-- Data API orqali yozish uchun server (secret) kalitining roliga ruxsat.
+-- Usiz Supabase "42501 permission denied" xatosini qaytaradi.
+grant insert on table public.arizalar to service_role;
