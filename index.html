@@ -128,14 +128,14 @@ h2{font-size:clamp(28px,4vw,42px)}a{color:inherit}html{scroll-padding-top:80px;s
 .price.tbd b{font-size:17px;color:var(--mute)}.course .meta{margin-top:0}
 .course{transition:transform .2s,box-shadow .2s,border-color .2s}
 .course:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--deep) 14%,transparent)}
-.cact{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cact{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .cact .btn{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 16px;font-size:14px}
 .cact .btn.p{background:var(--acc);border-color:var(--acc);color:#05281c}
 .cact .btn.g:hover{border-color:var(--deep)}
 </style>
 <section class="band" id="kurslar"><div class="wrap">
   <h2>Kurslar</h2>
-  <p class="lead">Har bir kursda avval daraja aniqlanadi, keyin mos guruhga yoziladi. Narxlar so'mda, bir oy uchun.</p>
+  <p class="lead">Har bir kursda avval daraja aniqlanadi, keyin mos guruhga yoziladi.</p>
   <div class="grid">
     <article class="course" id="arab"><div class="ic">ع</div><h3>Arab tili</h3>
       <ul><li>2 oylik boshlang'ich kurs: harflar, o'qish, yozish</li><li>Grammatika va so'zlashuv</li><li>Ayollar uchun kechki guruh</li></ul></article>
@@ -146,7 +146,7 @@ h2{font-size:clamp(28px,4vw,42px)}a{color:inherit}html{scroll-padding-top:80px;s
     <article class="course" id="koreys"><div class="ic">한</div><h3>Koreys tili</h3>
       <ul><li>Noldan boshlab: hangul, o'qish, yozish</li><li>So'zlashuv va grammatika</li><li>TOPIK imtihoniga tayyorgarlik</li></ul></article>
   </div>
-  <p class="note">Aniq boshlanish sanalari va dars vaqtlarini administrator tasdiqlaydi. "Narx aniqlanmoqda" yozilgan kurslar narxi tez orada qo'shiladi.</p>
+  <p class="note">Aniq boshlanish sanalari va dars vaqtlarini administrator tasdiqlaydi. Narxlarni administratordan so'rang: +998 97 623 88 88.</p>
 </div></section>
 
 <style>
@@ -272,13 +272,6 @@ const faq=[
 /* Kurs narxlari, so'mda, bir oy uchun. null = hali aniqlanmagan */
 const PRICES={koreys:null,arab:null,rus:null,ingliz:null};
 const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-for(const [id,v] of Object.entries(PRICES)){
-  const card=document.getElementById(id);if(!card)continue;
-  const p=document.createElement('div');p.className='price'+(v?'':' tbd');
-  const b=document.createElement('b'),sp=document.createElement('span');
-  if(v){b.textContent=fmt(v)+" so'm";sp.textContent='/ oy'}else{b.textContent='Narx aniqlanmoqda';sp.textContent="administratordan so'rang"}
-  p.append(b,sp);card.insertBefore(p,card.querySelector('.meta'));
-}
 /* Ertalabki / kechki rejim */
 const root=document.documentElement,mb=document.getElementById('mode');
 const apply=t=>{root.classList.toggle('dk',t==='dark');root.dataset.mode=t;mb.setAttribute('aria-label',t==='dark'?"Ertalabki rejimga o'tish":"Kechki rejimga o'tish")};
