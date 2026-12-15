@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rivojlc.netlify.app/</loc><lastmod>2026-12-12</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://rivojlc.netlify.app/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://rivojlc.netlify.app/images/galereya-arab-grammatika.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rivojlc.netlify.app/images/galereya-bolalar-guruhi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rivojlc.netlify.app/images/galereya-arab-alifbo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rivojlc.netlify.app/images/galereya-harflar-oyin.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rivojlc.netlify.app/images/galereya-ingliz-guruhi.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://rivojlc.netlify.app/privacy.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
