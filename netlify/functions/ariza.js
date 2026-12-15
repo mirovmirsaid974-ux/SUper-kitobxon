@@ -1,11 +1,8 @@
 // Ro'yxatdan o'tish arizasini qabul qilib, Supabase'dagi "arizalar" jadvaliga yozadi.
 // Manzil va kalit faqat Netlify muhit o'zgaruvchilaridan olinadi:
 //   SUPABASE_URL, SUPABASE_SECRET_KEY
-const { sb, kurslarniOl } = require("../lib/supabase");
 
-// Baza o'qilmasa ishlatiladigan zaxira ro'yxat (saytda yozilgan kurslar)
-const ZAXIRA_KURSLAR = ["Koreys tili", "Arab tili", "Rus tili onlayn", "Ingliz tili"];
-const DARAJA_TESTI = "Bepul daraja testi";
+const KURSLAR = ["Koreys tili", "Arab tili", "Rus tili onlayn", "Ingliz tili", "Bepul daraja testi"];
 const VAQTLAR = ["Kunduzgi", "Kechki", "Farqi yo'q"];
 
 const javob = (status, body) => ({
@@ -16,20 +13,22 @@ const javob = (status, body) => ({
 
 const matn = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-// Kurs nomini bazadagi ro'yxat bo'yicha tekshiradi. "Guruh to'ldi" bo'lsa — rad etiladi.
-async function kursniTekshir(nomi) {
-  if (nomi === DARAJA_TESTI) return { ok: true };
-  let kurslar;
-  try {
-    kurslar = await kurslarniOl();
-  } catch (e) {
-    console.error("Kurslarni tekshirib bo'lmadi, zaxira ro'yxat ishlatildi:", e.message);
-    return { ok: ZAXIRA_KURSLAR.includes(nomi) };
-  }
-  const k = kurslar.find((x) => x.nomi === nomi);
-  if (!k) return { ok: false, xato: "Kurs topilmadi" };
-  if (!k.qabul) return { ok: false, xato: "Bu kurs bo'yicha guruh to'ldi" };
-  return { ok: true };
+async function bazagaYoz(ariza) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("SUPABASE_URL yoki SUPABASE_SECRET_KEY o'rnatilmagan");
+  const r = await fetch(`${url.replace(/\/+$/, "")}/rest/v1/arizalar`, {
+    method: "POST",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify(ariza),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!r.ok) throw new Error(`Supabase ${r.status}: ${(await r.text()).slice(0, 300)}`);
 }
 
 exports.handler = async (event) => {
@@ -45,29 +44,22 @@ exports.handler = async (event) => {
   // Spam tuzog'i: odam bu maydonni ko'rmaydi
   if (matn(d.website, 200)) return javob(200, { ok: true });
 
-  const manba = matn(d.manba, 40).toLowerCase();
   const ariza = {
     ism: matn(d.ism, 100),
     telefon: matn(d.telefon, 20).replace(/[^\d+]/g, ""),
-    kurs: matn(d.kurs, 100),
+    kurs: KURSLAR.includes(d.kurs) ? d.kurs : "",
     vaqt: VAQTLAR.includes(d.vaqt) ? d.vaqt : "",
     izoh: matn(d.izoh, 1000),
     rozilik: d.rozilik === true,
   };
-  // "manba" ustuni supabase/admin.sql bilan qo'shiladi; bo'sh bo'lsa yuborilmaydi,
-  // shunda ustun hali yo'q bo'lsa ham oddiy arizalar saqlanaveradi.
-  if (/^[a-z0-9-]{1,40}$/.test(manba)) ariza.manba = manba;
 
   if (!ariza.ism) return javob(400, { xato: "Ism kiritilmagan" });
   if (ariza.telefon.replace(/\D/g, "").length < 9) return javob(400, { xato: "Telefon raqam noto'g'ri" });
   if (!ariza.kurs || !ariza.vaqt) return javob(400, { xato: "Kurs yoki vaqt noto'g'ri" });
   if (!ariza.rozilik) return javob(400, { xato: "Rozilik belgisi qo'yilmagan" });
 
-  const kurs = await kursniTekshir(ariza.kurs);
-  if (!kurs.ok) return javob(400, { xato: kurs.xato || "Kurs noto'g'ri" });
-
   try {
-    await sb("arizalar", { method: "POST", body: ariza, prefer: "return=minimal" });
+    await bazagaYoz(ariza);
   } catch (e) {
     console.error("Bazaga yozib bo'lmadi:", e.message);
     return javob(502, { xato: "Ariza saqlanmadi" });
