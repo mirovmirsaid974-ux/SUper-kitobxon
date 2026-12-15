@@ -53,8 +53,10 @@ exports.handler = async (event) => {
     vaqt: VAQTLAR.includes(d.vaqt) ? d.vaqt : "",
     izoh: matn(d.izoh, 1000),
     rozilik: d.rozilik === true,
-    manba: /^[a-z0-9-]{1,40}$/.test(manba) ? manba : "",
   };
+  // "manba" ustuni supabase/admin.sql bilan qo'shiladi; bo'sh bo'lsa yuborilmaydi,
+  // shunda ustun hali yo'q bo'lsa ham oddiy arizalar saqlanaveradi.
+  if (/^[a-z0-9-]{1,40}$/.test(manba)) ariza.manba = manba;
 
   if (!ariza.ism) return javob(400, { xato: "Ism kiritilmagan" });
   if (ariza.telefon.replace(/\D/g, "").length < 9) return javob(400, { xato: "Telefon raqam noto'g'ri" });
