@@ -136,9 +136,6 @@ h2{font-size:clamp(28px,4vw,42px)}a{color:inherit}html{scroll-padding-top:80px;s
 .cact .btn{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 16px;font-size:14px}
 .cact .btn.p{background:var(--acc);border-color:var(--acc);color:#05281c}
 .cact .btn.g:hover{border-color:var(--deep)}
-.course.full .ic{background:var(--mute)}.course.full h3,.course.full ul{opacity:.65}
-.course .shut{align-self:flex-start;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--mute)}
-.cact .btn[disabled]{opacity:.55;cursor:not-allowed}
 </style>
 <section class="band" id="kurslar"><div class="wrap">
   <h2>Kurslar</h2>
@@ -296,10 +293,6 @@ s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",
 document.head.appendChild(s);
 const f=document.getElementById('f'),er=document.getElementById('er'),ok=document.getElementById('ok');
 const sb=document.getElementById('sb');
-/* QR-kod manbasi: ?manba=flayer — ariza bilan birga yuboriladi */
-let manba='';
-try{const m=(new URLSearchParams(location.search).get('manba')||'').toLowerCase();
-  if(/^[a-z0-9-]{1,40}$/.test(m)){manba=m;sessionStorage.setItem('rivoj-manba',m)}else manba=sessionStorage.getItem('rivoj-manba')||''}catch(e){}
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const nm=f.nm.value.trim(),ph=f.ph.value.replace(/[^\d+]/g,'');
@@ -310,7 +303,7 @@ f.addEventListener('submit',async e=>{
   er.textContent='';sb.disabled=true;sb.textContent='Yuborilmoqda…';
   try{
     const r=await fetch('/.netlify/functions/ariza',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ism:nm,telefon:ph,kurs:f.cr.value,vaqt:f.tm.value,izoh:f.ms.value.trim(),rozilik:f.rz.checked,website:f.hp.value,manba})});
+      body:JSON.stringify({ism:nm,telefon:ph,kurs:f.cr.value,vaqt:f.tm.value,izoh:f.ms.value.trim(),rozilik:f.rz.checked,website:f.hp.value})});
     if(!r.ok)throw new Error(r.status);
     ok.textContent=`Rahmat, ${nm}! Arizangiz qabul qilindi: ${f.cr.value}, ${f.tm.value.toLowerCase()} vaqt. Administrator tez orada ${ph} raqamiga qo'ng'iroq qiladi.`;
     ok.classList.add('show');f.reset();
@@ -347,7 +340,6 @@ const courseChips=()=>[
   ["🔄 Boshqa kurs",pickCourse]
 ];
 function signUp(){
-  if(cur&&cur.full){bot(`<b>${esc(cur.name)}</b> bo'yicha guruh hozir to'ldi. Yangi guruh ochilganda xabar olish uchun qo'ng'iroq qiling: <a href="tel:+998976238888">${PHONE}</a>`,[["📞 Qo'ng'iroq",()=>{location.href='tel:+998976238888'}],["🔄 Boshqa kurs",pickCourse]]);return}
   bot(`Ajoyib! <b>${cur?cur.name:'Kurs'}</b> uchun ro'yxatdan o'tish formasini to'ldirib beraman.\nYoki hoziroq qo'ng'iroq qiling: <a href="tel:+998976238888">${PHONE}</a>\nInstagram: <a href="https://ig.me/m/rivoj_lc" target="_blank" rel="noopener">@rivoj_lc ga yozish</a>`,[
     ["📝 Formaga o'tish",()=>{if(cur)document.getElementById('cr').value=cur.sel;closeChat();document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('nm').focus({preventScroll:true}),600)}],
     ["📞 Qo'ng'iroq",()=>{location.href='tel:+998976238888'}],
@@ -393,42 +385,11 @@ function kartaTugmalari(card,id){
   const chatBtn=document.createElement('button');chatBtn.type='button';chatBtn.className='btn p';chatBtn.textContent='💬 Suhbatga o\'tish';
   chatBtn.setAttribute('aria-label',c.name+" kursi bo'yicha suhbatga o'tish");
   chatBtn.addEventListener('click',()=>openChat(id));
-  let reg;
-  if(c.full){reg=document.createElement('button');reg.type='button';reg.className='btn g';reg.disabled=true;reg.textContent="Guruh to'ldi"}
-  else{reg=document.createElement('a');reg.className='btn g';reg.href='#kontakt';reg.textContent="Yozilish →";
-    reg.addEventListener('click',()=>{document.getElementById('cr').value=c.sel})}
+  const reg=document.createElement('a');reg.className='btn g';reg.href='#kontakt';reg.textContent="Yozilish →";
+  reg.addEventListener('click',()=>{document.getElementById('cr').value=c.sel});
   box.append(chatBtn,reg);card.appendChild(box);
 }
 for(const id of Object.keys(COURSES)){const card=document.getElementById(id);if(card)kartaTugmalari(card,id)}
-/* Kurslarni admin paneldagi bazadan olish. Olib bo'lmasa — yuqoridagi yozilgan kurslar qoladi */
-function kurslarniChiz(list){
-  const grid=document.querySelector('#kurslar .grid'),sel=document.getElementById('cr');
-  const avval=sel.value;
-  for(const k of Object.keys(COURSES))if(!list.some(x=>x.slug===k))delete COURSES[k];
-  grid.textContent='';
-  for(const k of list){
-    const old=COURSES[k.slug]||{};
-    COURSES[k.slug]=Object.assign({},old,{name:k.nomi,sel:k.nomi,full:!k.qabul,
-      about:old.about||k.bandlar.join('. '),
-      time:old.time||"Dars vaqtlarini administrator aytadi.",
-      start:old.start||"Aniq boshlanish sanasini administrator aytadi.",
-      format:old.format||"Namozgoh ko'chasi, Samarqand."});
-    const card=document.createElement('article');card.className='course'+(k.qabul?'':' full');
-    card.id=document.getElementById(k.slug)?'kurs-'+k.slug:k.slug;
-    const ic=document.createElement('div');ic.className='ic';ic.textContent=k.belgi||k.nomi.slice(0,2);
-    const h=document.createElement('h3');h.textContent=k.nomi;
-    card.append(ic,h);
-    if(!k.qabul){const t=document.createElement('span');t.className='shut';t.textContent="Guruh to'ldi";card.append(t)}
-    if(k.bandlar.length){const ul=document.createElement('ul');for(const b of k.bandlar){const li=document.createElement('li');li.textContent=b;ul.append(li)}card.append(ul)}
-    kartaTugmalari(card,k.slug);grid.append(card);
-  }
-  sel.textContent='';
-  for(const k of list.filter(x=>x.qabul).map(x=>x.nomi).concat(['Bepul daraja testi'])){const o=document.createElement('option');o.textContent=k;sel.append(o)}
-  if([...sel.options].some(o=>o.value===avval))sel.value=avval;
-}
-fetch('/.netlify/functions/kurslar').then(r=>r.ok?r.json():null).then(d=>{
-  if(d&&Array.isArray(d.kurslar)&&d.kurslar.length)kurslarniChiz(d.kurslar.filter(k=>k&&typeof k.nomi==='string'&&typeof k.slug==='string'&&Array.isArray(k.bandlar)));
-}).catch(()=>{});
 /* Bo'limlar ko'rinishda paydo bo'lishi */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},900)}}),{threshold:.12});

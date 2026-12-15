@@ -2,16 +2,6 @@
   publish = "."
   functions = "netlify/functions"
 
-[functions]
-  node_bundler = "esbuild"
-
-# Admin panel: /admin manzili admin funksiyasini ochadi
-[[redirects]]
-  from = "/admin"
-  to = "/.netlify/functions/admin"
-  status = 200
-  force = true
-
 # Ichki fayllar saytda ko'rinmasin
 [[redirects]]
   from = "/netlify/*"
@@ -21,24 +11,6 @@
 
 [[redirects]]
   from = "/supabase/*"
-  to = "/404"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/package.json"
-  to = "/404"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/package-lock.json"
-  to = "/404"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/node_modules/*"
   to = "/404"
   status = 404
   force = true
